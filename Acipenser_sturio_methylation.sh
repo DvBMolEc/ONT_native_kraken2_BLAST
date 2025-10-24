@@ -3,6 +3,7 @@
 # pip
 # pod5
 # samtools version 1.17
+# dorado 0.7.0
 # The expected input is raw .pod5 files
 
 # Try to obtain methylation (patterns) for all Acipenser sturio reads.
@@ -13,14 +14,12 @@ Native_eDNA_Sturgeon_Sequencedataset_nt_euk_A_sturio.RData
 Native_eDNA_Sturgeon_Sequencedataset_nt_euk_A_sturio_QC.txt
 
 # We can use the pod5 filter function to obtain just the pod5 files that are classified as (potentially) A. sturio
-pip install pod5
 # Obtain ReadIDs from local A. sturio blast and cut the "_barcodeXX" from each line
 cat Native_eDNA_Sturgeon_Sequencedataset_nt_euk_A_sturio_QC.txt | awk '{print $1}' | uniq | cut -d_ -f1 > Native_eDNA_Sturgeon_Sequencedataset_nt_euk_A_sturio_QC_ReadIDS.txt
-
 # Extract these IDs from the various .pod5 files
-pod5 filter /RAW_DATA/*/*/pod5/*.pod5 --output Acipenser_sturio_QC.pod5 --ids Native_eDNA_Sturgeon_Sequencedataset_nt_euk_A_sturio_QC_ReadIDS.txt --missing-ok
+pod5 filter /RAW_DATA/pod5/*.pod5 --output Acipenser_sturio_QC.pod5 --ids Native_eDNA_Sturgeon_Sequencedataset_nt_euk_A_sturio_QC_ReadIDS.txt --missing-ok
 
-# All reads mapped to Acipenser sturio are in a seperate .pod 5 file: Acipenser_sturio.pod5
+# All reads mapped to Acipenser sturio are in a seperate .pod 5 file: Acipenser_sturio_QC.pod5
 # Call methylation on this .pod5 and demux
 cd /dorado/dorado_0.7.0/bin/
 # 5mC_5hmC
