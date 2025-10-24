@@ -261,3 +261,4 @@ cat Acipenser_sturio_6mA_Aligned_AY544133_sorted_barcode09.bed \
  > Acipenser_sturio_6mA_Aligned_AY544133_sorted_barcode09_filtered.txt
 
 # Continue with produced .txt files in R & Rstudio, file:
+Acipenser_sturio_eDNA_methylation.R
