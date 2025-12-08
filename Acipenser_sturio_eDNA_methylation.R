@@ -93,6 +93,13 @@ assocComp(meth.5mC, sampleAnnotation = meth.sampleAnnotation)
 assocComp(meth.5mCG, sampleAnnotation = meth.sampleAnnotation)
 assocComp(meth.6mA, sampleAnnotation = meth.sampleAnnotation)
 
+# Pairwise comparison of eDNA samples based on differentially methylated sites.
+SAMPLES <- c("Bies S", "Bies N", "Blij S", "Blij N", "Bies SE", "Bies NE", "Bies Smax")
+meth.5mC.PW <- reorganize(meth.6mA, sample.ids = c(SAMPLES[1], SAMPLES[2]), treatment = c(1,0))
+PW <- calculateDiffMeth(meth.5mC.PW)
+PW$pvalue[temp$start == 1717]
+
+
 # Methylation statistics
   # Methylation coverage 5mC
 Methylation.coverage.5mC <- as.data.frame(meth.5mC@.Data)
